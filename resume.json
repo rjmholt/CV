@@ -6,9 +6,9 @@
         "name": "Rob Holt",
         "label": "Software Engineer",
         "email": "rjmholt@gmail.com",
-        "summary": "Software engineer and open-source maintainer. I like to build robust, systematic solutions to problems.",
+        "summary": "I lead Mercury’s Banking Foundations Group. I took our double-entry ledger from prototype to rollout across the new banking platform and built AI code review tools for Haskell engineers. As a primary maintainer of PowerShell at Microsoft, I designed and implemented the && and || operators and rewrote the concurrency model for the VS Code extension.",
         "location": {
-            "city": "Seattle",
+            "city": "New York",
             "countryCode": "US"
         },
         "profiles": [
@@ -36,45 +36,162 @@
     },
     "work": [
         {
+            "company": "Mercury",
+            "position": "Senior Software Engineering Manager",
+            "location": "New York, NY",
+            "startDate": "2026-07",
+            "summary": "Banking Foundations Group",
+            "highlights": [
+                "Led adoption of the double-entry ledger across every account and payment rail on Mercury’s new banking platform. Reconciliation and risk systems now use it as their source of truth for financial state.",
+                "Lead 30+ engineers and managers across six teams. Mentored a Ledger engineer who succeeded me as manager and reassigned engineers to the banking engine and a new cash management team.",
+                "Built Haskell Review Bot, an AI reviewer that applies rules distilled from my code reviews. It reviewed 2,800+ distinct backend pull requests, flagging issues and suggesting fixes inline on GitHub.",
+                "Wrote the group’s guide to AI-assisted development, outlining how to delegate implementation to agents while keeping engineers accountable for design, code review, and production monitoring."
+            ]
+        },
+        {
+            "company": "Mercury",
+            "position": "Senior Software Engineering Manager",
+            "location": "New York, NY",
+            "startDate": "2026-02",
+            "endDate": "2026-07",
+            "summary": "Banking — Ledger Team",
+            "highlights": [
+                "Secured continued funding for the ledger and doubled the team from four to eight engineers through five hires and internal transfers.",
+                "Brought every payment rail team into the design of the rules for posting its transactions to the ledger."
+            ]
+        },
+        {
+            "company": "Mercury",
+            "position": "Software Engineering Manager",
+            "location": "New York, NY",
+            "startDate": "2025-03",
+            "endDate": "2026-02",
+            "summary": "Banking — Ledger Team",
+            "highlights": [
+                "Deployed the ledger’s PostgreSQL schema and isolated the ledger in a separate Haskell module with a typed API so engineers could extend it without depending on its internals.",
+                "Led the team’s first-year shadow rollout, using live transaction traffic to load-test the ledger and give engineers hands-on experience building event-driven payment flows."
+            ]
+        },
+        {
+            "company": "Mercury",
+            "position": "Staff Software Engineer",
+            "location": "Seattle, WA (remote)",
+            "startDate": "2024-07",
+            "endDate": "2025-03",
+            "summary": "Risk and Compliance",
+            "highlights": [
+                "Evaluated alternatives and helped approve a ledger design that uses PostgreSQL transaction visibility to order related entries without serializing every write to the same account."
+            ]
+        },
+        {
+            "company": "Mercury",
+            "position": "Senior Software Engineer",
+            "location": "Seattle, WA",
+            "startDate": "2021-11",
+            "endDate": "2024-09",
+            "summary": "Risk and Compliance Platform",
+            "highlights": [
+                "Automated risk checks previously run through Metabase and spreadsheets. Unified transaction data across payment rails in a single review queue and extended it to check deposits.",
+                "Built Mercury’s first case management system, linking compliance alerts to investigations and giving reviewers case assignment, status tracking, and a history of changes.",
+                "Built tooling to generate audit history tables and triggers from Haskell data models instead of writing them by hand for each table."
+            ]
+        },
+        {
             "company": "Microsoft Corporation",
             "position": "Software Engineer",
-            "pinned": true,
-            "summary": "Development and open-source maintenance of PowerShell, a cross-platform object-oriented shell and scripting language",
+            "summary": "Primary maintainer of PowerShell, PSScriptAnalyzer, vscode-powershell, and PowerShell Editor Services",
             "website": "https://github.com/PowerShell/PowerShell",
             "startDate": "2018-03-04",
+            "endDate": "2021-10",
             "highlights": [
-                "Maintainer of PowerShell, the PowerShell extension for VSCode and PSScriptAnalyzer",
-                "Expertise in parsing/compilation, static analysis, the module system",
-                "Cross-platform low-level .NET Core and .NET Framework, node.js and TypeScript",
-                "Added && and || operators and -login flag to PowerShell",
-                "Author/presenter of blog posts, documentation, RFCs and conference talks",
-                "Implemented and maintained cross-platform build and release infrastructure in Azure Pipelines"
+                "Reviewed pull requests from Microsoft engineers and external contributors, managed releases, and helped users resolve issues on GitHub.",
+                "Worked on PowerShell’s parser, compiler, module system, and editor tooling in C# and TypeScript. Automated cross-platform builds and releases with Azure Pipelines and presented at conferences."
             ]
         },
         {
             "company": "Microsoft Corporation",
             "website": "https://github.com/PowerShell/PowerShell",
-            "summary": "Implementation of experimental domain-specific language support",
+            "summary": "PowerShell",
             "startDate": "2016-12-12",
             "endDate": "2017-03-03",
             "position": "Software Engineering Intern",
             "highlights": [
-                "Implemented keyword-oriented domain-specific language support in PowerShell",
-                ".NET metadata parsing following ECMA 335 using an undocumented library to read assemblies without loading them"
+                "Implemented experimental support for keyword-based domain-specific languages in PowerShell and read .NET assembly metadata without loading the assemblies."
             ]
         },
         {
             "company": "Allume Energy",
             "website": "https://allumeenergy.com.au/",
             "position": "Software Engineering Intern",
-            "summary": "Full stack web development, IoT device integration and cloud deployment for Allume Energy, a solar energy startup",
+            "summary": "Solar energy systems",
             "startDate": "2016-07-01",
             "endDate": "2017-06-30",
             "highlights": [
-                "Web application development in node.js",
-                "Deployment to AWS using Docker",
-                "Integration with undocumented REST APIs in embedded devices"
+                "Built a Node.js application that integrated with undocumented REST APIs on embedded devices and deployed it to AWS using Docker."
             ]
+        }
+    ],
+    "projects": [
+        {
+            "name": "PowerShell language design",
+            "description": "Proposed, implemented, and documented PowerShell’s && and || pipeline operators, defining how chained commands interact with assignment, errors, and control flow.",
+            "url": "https://github.com/PowerShell/PowerShell-RFC/pull/192",
+            "implementation": "https://github.com/PowerShell/PowerShell/pull/9849",
+            "documentation": "https://github.com/MicrosoftDocs/PowerShell-Docs/pull/4856"
+        },
+        {
+            "name": "PowerShell Editor Services · Concurrency",
+            "description": "Replaced C# event handlers with an event loop so the VS Code extension’s interactive shell (REPL) and language server could share PowerShell’s single pipeline thread. Implemented a blocking concurrent deque to prioritize and reschedule work.",
+            "url": "https://github.com/PowerShell/PowerShellEditorServices/pull/1459"
+        },
+        {
+            "name": "PowerShell Editor Services · Dependency isolation",
+            "description": "Built a loader that starts the editor backend in a separate .NET Core AssemblyLoadContext so user modules can load different versions of the same libraries without conflicting with the editor.",
+            "url": "https://github.com/PowerShell/PowerShellEditorServices/pull/1118"
+        },
+        {
+            "name": "PSScriptAnalyzer",
+            "description": "Built three static analysis rules and a profiling tool to detect incompatible commands, .NET APIs, and syntax without running scripts on each target platform.",
+            "url": "https://github.com/PowerShell/PSScriptAnalyzer/pull/1133"
+        },
+        {
+            "name": "PSArm · Azure infrastructure as code",
+            "description": "Helped build an experimental PowerShell DSL for Azure Resource Manager templates. Instead of editing deeply nested JSON, developers could use PowerShell’s editor completions, interactive shell, and reflection tools. Built an AutoRest generator to bring Azure resource schemas into the DSL.",
+            "url": "https://github.com/PowerShell/PSArm/pull/26"
+        }
+    ],
+    "guides": [
+        {
+            "name": "PowerShell configuration",
+            "url": "https://github.com/MicrosoftDocs/PowerShell-Docs/pull/3238"
+        },
+        {
+            "name": "PowerShell editions",
+            "url": "https://github.com/MicrosoftDocs/PowerShell-Docs/pull/4039"
+        },
+        {
+            "name": "File encoding in VS Code and PowerShell",
+            "url": "https://github.com/MicrosoftDocs/PowerShell-Docs/pull/3743"
+        }
+    ],
+    "publications": [
+        {
+            "name": "Resolving PowerShell Module Assembly Dependency Conflicts",
+            "publisher": "Microsoft PowerShell Team Blog",
+            "releaseDate": "2020-06-16",
+            "url": "https://devblogs.microsoft.com/powershell/resolving-powershell-module-assembly-dependency-conflicts/"
+        },
+        {
+            "name": "Depending on the right PowerShell NuGet package in your .NET project",
+            "publisher": "Microsoft PowerShell Team Blog",
+            "releaseDate": "2020-04-07",
+            "url": "https://devblogs.microsoft.com/powershell/depending-on-the-right-powershell-nuget-package-in-your-net-project/"
+        },
+        {
+            "name": "Using PSScriptAnalyzer to check PowerShell version compatibility",
+            "publisher": "Microsoft PowerShell Team Blog",
+            "releaseDate": "2019-04-18",
+            "url": "https://devblogs.microsoft.com/powershell/using-psscriptanalyzer-to-check-powershell-version-compatibility/"
         }
     ],
     "education": [
